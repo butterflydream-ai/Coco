@@ -3,14 +3,14 @@
     <channel>
         <title>Coco</title>
         <item>
-            <title>1.28.1</title>
-            <pubDate>Fri, 27 Nov 2026 00:29:18 +0800</pubDate>
+            <title>1.28.2</title>
+            <pubDate>Fri, 04 Dec 2026 16:57:15 +0800</pubDate>
             <link>https://github.com/butterflydream-ai/Coco/releases</link>
-            <sparkle:version>1795709042</sparkle:version>
-            <sparkle:shortVersionString>1.28.1</sparkle:shortVersionString>
+            <sparkle:version>1796370981</sparkle:version>
+            <sparkle:shortVersionString>1.28.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://raw.githubusercontent.com/butterflydream-ai/Coco/sparkle-v1.28.1-b1795709042/Coco-1.28.1-macos.zip" length="16954226" type="application/octet-stream" sparkle:edSignature="hhk6y21mnRgS5iJsdQTjbQAwBH0coZ9J4z+MhAlcmiKSlVuW8e/RbdSNiE63ulGQrtqQ3+EZYrUSiz1TifpVAA=="/>
+            <enclosure url="https://raw.githubusercontent.com/butterflydream-ai/Coco/sparkle-v1.28.2-b1796370981/Coco-1.28.2-macos.zip" length="16965953" type="application/octet-stream" sparkle:edSignature="NmqqbOxTi5hGw2wLjvGWS5dEyrU+vIOap2eV/lxn6IgnTLSQ3PLeBngw4RFhpIM1ZzxPXi6wHPT+HlPOv5iRBQ=="/>
         </item>
     </channel>
 </rss>
