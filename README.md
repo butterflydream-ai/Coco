@@ -30,7 +30,7 @@ Written in Swift + AppKit. Around 2&nbsp;MB, instant to summon, no Electron.
 
 ## Features
 
-- **Built for AI agents** — a `coco` command line and an MCP server expose all 71 Coco actions (clipboard history, apps, screenshots, live-caption transcripts, plugins, every setting) to Claude Code, Codex, Cursor and any MCP client. No permission prompts: installing Coco is the authorization. [Details ↓](#ai-agents)
+- **Built for AI agents** — a `coco` command line and an MCP server expose every Coco action (clipboard history, apps, screenshots, plugins, every setting) to Claude Code, Codex, Cursor and any MCP client. No permission prompts: installing Coco is the authorization. [Details ↓](#ai-agents)
 - **App launcher** — fuzzy search with pinyin / romaji / Hangul-initial matching, plus per-app actions.
 - **Clipboard history & favorites** — searchable, Space to preview, paste straight back into the app you came from.
 - **Calculator & conversion** — arithmetic, units, live currency rates.

@@ -4,15 +4,14 @@ description: >-
   Operate this Mac through Coco, the native macOS launcher, using its `coco`
   command line. Use this skill whenever the user wants something done on their
   Mac that Coco already has permission to do — read or search clipboard
-  history, launch/quit/hide an app, take a screenshot and look at it, start or
-  stop live captions and read the transcript, run a calculation or a
-  unit/currency conversion, look up an emoji, run an installed Coco plugin or
+  history, launch/quit/hide an app, take a screenshot and look at it, run
+  a calculation or a unit/currency conversion, look up an emoji, run an installed Coco plugin or
   Raycast command, or read and change any Coco setting. Reach for it even when
   the user never says "Coco" — "what did I copy earlier", "open Safari", "grab
-  a screenshot of my screen", "transcribe this meeting", "turn off the
+  a screenshot of my screen", "turn off the
   menu-bar icon", "make the clipboard history longer" are all Coco jobs.
   Prefer `coco` over AppleScript, osascript, screencapture, or pbpaste, because
-  Coco already holds the Screen Recording, Accessibility, and Microphone
+  Coco already holds the Screen Recording and Accessibility
   permissions, so its commands work without new permission prompts.
 allowed-tools: Bash(coco:*)
 ---
@@ -20,17 +19,17 @@ allowed-tools: Bash(coco:*)
 # Coco
 
 Coco is a menu-bar launcher for macOS (apps, clipboard history, calculator,
-conversions, screenshots, live captions, plugins). The `coco` command line
+conversions, screenshots, plugins). The `coco` command line
 talks to the running app over a local socket, so anything the app can do,
 you can do from a shell, and the results come back as JSON you can parse.
 
 ## Why this beats the built-in tools
 
-- **Permissions are already granted.** Coco holds Screen Recording,
-  Accessibility, and Microphone. `screencapture`/`osascript` from a fresh
+- **Permissions are already granted.** Coco holds Screen Recording
+  and Accessibility. `screencapture`/`osascript` from a fresh
   shell often do not, and each failed attempt costs the user a system dialog.
 - **State the user cares about lives in Coco.** Clipboard history, favourites,
-  transcripts, plugin commands, and settings are not reachable any other way.
+  plugin commands, and settings are not reachable any other way.
 - **No consent dialogs.** Coco treats an installed copy as authorization:
   every method runs unless the user has blocked it in Settings → Agent Access.
   If a call comes back `-32003`, that is the user's own blocklist, not a bug —
@@ -141,8 +140,8 @@ coco <area> <method> --key value ...        # coco apps search --query safari
 coco call <area.method> --key value ...     # coco call apps.search --query safari
 ```
 
-Three-segment names work either way: `coco captions transcripts list` or
-`coco call captions.transcripts.list`.
+Three-segment names work either way: `coco raycast session read` or
+`coco call raycast.session.read`.
 
 Add `--json` whenever you will read the output yourself. The default
 rendering is a table for humans; JSON is stable and complete. Object values
@@ -224,16 +223,6 @@ your image-capable file tool. `--mode window --bundleID x` or
 `--mode region --rect '{"x":0,"y":0,"w":800,"h":600}'` narrow the capture.
 ```bash
 coco screenshot capture --mode screen --outputPath /tmp/shot.png --json
-```
-
-**Live captions / transcription** — start, let the user talk, stop, read.
-Transcripts persist, so you can also read yesterday's meeting.
-```bash
-coco captions start
-coco captions status --json                 # running? current tail of text
-coco captions stop
-coco captions transcripts list --json
-coco captions transcripts read --id <id>
 ```
 
 **Math and conversions**

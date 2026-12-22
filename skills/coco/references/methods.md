@@ -1,6 +1,6 @@
 # Coco agent methods
 
-Generated from `coco capabilities --json` (115 methods). Bold params are required.
+Generated from `coco capabilities --json` (112 methods). Bold params are required.
 Tiers: `read` changes nothing, `act` touches the Mac, `admin` installs/removes plugins or requests privileged system actions.
 Call any method as `coco <area> <method> --param value` or `coco call area.method …`; add `--json`.
 
@@ -10,12 +10,12 @@ Call any method as `coco <area> <method> --param value` or `coco call area.metho
 - [audio](#audio) (5)
 - [bridge](#bridge) (15)
 - [calc](#calc) (1)
-- [captions](#captions) (5)
 - [clipboard](#clipboard) (8)
 - [coco](#coco) (4)
 - [currency](#currency) (2)
 - [emoji](#emoji) (1)
 - [files](#files) (2)
+- [keyboard](#keyboard) (1)
 - [launchpad](#launchpad) (1)
 - [lid](#lid) (5)
 - [menu](#menu) (2)
@@ -83,16 +83,6 @@ Call any method as `coco <area> <method> --param value` or `coco call area.metho
 |---|---|---|---|
 | `calc.eval` | read | **`expression`** (string) | Evaluate a calculator expression (the same parser as the launcher's inline calculator). |
 
-## captions
-
-| Method | Tier | Params | Description |
-|---|---|---|---|
-| `captions.start` | act | — | Starts a Live Transcription session, capturing system audio and microphone audio together. |
-| `captions.status` | read | — | Whether Live Transcription is running/paused, plus the tail of the current transcript. |
-| `captions.stop` | act | — | Stops the active Live Transcription session and finalizes its transcript. |
-| `captions.transcripts.list` | read | — | Past Live Transcription sessions, newest first. |
-| `captions.transcripts.read` | read | `id` (string), `path` (string) | Read one session's transcript text, by session id (the base name from transcripts.list) or an explicit path inside the recordings directory. |
-
 ## clipboard
 
 | Method | Tier | Params | Description |
@@ -135,6 +125,12 @@ Call any method as `coco <area> <method> --param value` or `coco call area.metho
 |---|---|---|---|
 | `files.inspectDownloadMarker` | read | **`path`** (string) | Inspect com.apple.quarantine on one explicit app/dmg/pkg/zip. App contents are included without following symbolic links. Does not repair damage, verify safety or open the target. Failures may be partial; inspect the returned counts and failures. |
 | `files.removeDownloadMarker` ⚠️ | act | **`path`** (string) | Remove com.apple.quarantine on one explicit app/dmg/pkg/zip. App contents are included without following symbolic links. Does not repair damage, verify safety or open the target. Failures may be partial; inspect the returned counts and failures. |
+
+## keyboard
+
+| Method | Tier | Params | Description |
+|---|---|---|---|
+| `keyboard.switchInputSource` | act | — | Switch to the other recently used enabled keyboard input source. |
 
 ## launchpad
 

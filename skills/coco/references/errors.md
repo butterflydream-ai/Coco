@@ -12,7 +12,7 @@ so you can branch on `code`.
 | -32600 | Message too large | A single request exceeded 4 MiB; split the payload (e.g. write large files with your own tools). |
 | -32001 | Unauthorized client | The caller is not a Coco-signed process. Only happens if something other than the real `coco` binary talks to the socket. |
 | -32003 | Access denied | The user turned Agent Access off, blocked this method in Settings → Agent Access, or the path is on the secrets deny-list (AI keys, ASR keys, license cache, Keychains, ssh). Tell the user which method or path; do not work around it. |
-| -32004 | Not found | The id or path you passed does not exist (stale clipboard id, unknown plugin, missing transcript). Re-list and retry with a fresh id. |
+| -32004 | Not found | The id or path you passed does not exist (stale clipboard id, unknown plugin). Re-list and retry with a fresh id. |
 | -32005 | Permission required | macOS has not granted Coco a TCC permission this method needs (Accessibility for paste, Screen Recording for screenshots). Ask the user to grant it in System Settings → Privacy & Security, then retry. |
 
 ## Connection problems
